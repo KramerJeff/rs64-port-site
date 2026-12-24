@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rogue Squadron 64, native port</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Rogue Squadron, running natively</h1>
+    <p>The 1998 Nintendo 64 flight game on a two-screen Android handheld and on Linux, with no emulator.</p>
+    <p><a href="https://github.com/KramerJeff/rogue_squadron64_port">Read the code on GitHub</a></p>
+  </header>
+
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">Drag to compare</h2>
+    <p>Each pair is the same moment of flight.</p>
+    <div class="scenes" role="group" aria-label="Scene">
+      <button type="button" data-scene="hoth" aria-pressed="true">Hoth</button>
+      <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
+      <button type="button" data-scene="nonnah" aria-pressed="false">The Nonnah</button>
+      <button type="button" data-scene="gerrard" aria-pressed="false">Gerrard V</button>
+    </div>
+    <div class="viewer">
+      <img id="right-image" src="images/hoth_remaster.jpg" alt="" width="960" height="720">
+      <img id="left-image" src="images/hoth_n64.jpg" alt="" width="960" height="720">
+      <div class="divider" aria-hidden="true"></div>
+      <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Divider position">
+    </div>
+    <div class="sides">
+      <label>Left side
+        <select id="left-version">
+          <option value="n64" selected>Original N64</option>
+          <option value="hd">HD textures, high resolution</option>
+          <option value="remaster">Remaster</option>
+        </select>
+      </label>
+      <label>Right side
+        <select id="right-version">
+          <option value="n64">Original N64</option>
+          <option value="hd">HD textures, high resolution</option>
+          <option value="remaster" selected>Remaster</option>
+        </select>
+      </label>
+    </div>
+    <p class="note">The remaster view includes the HD textures. The texture pack is not shared: you build your own from your ROM.</p>
+  </section>
+
+  <section class="split" aria-labelledby="screens-title">
+    <div>
+      <h2 id="screens-title">A second screen with a job</h2>
+      <p>The radar, objectives, shields, lives and secondary weapon move to the bottom screen, so the top one is clear for flying. One button switches to a page showing how close you are to each medal.</p>
+    </div>
+    <figure>
+      <img src="images/bottom_screen_mockup.png" alt="Bottom screen design: a large radar beside objectives, shields, lives and torpedoes" width="1240" height="1080">
+      <figcaption>The design the bottom screen was built from.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="extras-title">
+    <h2 id="extras-title">What you can turn on</h2>
+    <dl>
+      <dt>Full resolution</dt><dd>Draws at the screen's size instead of 320x240.</dd>
+      <dt>Widescreen</dt><dd>16:9 or the whole display, without stretching.</dd>
+      <dt>60 frames a second</dt><dd>Smoother flight, with the world moving at the same speed.</dd>
+      <dt>Longer draw distance</dt><dd>See further without changing how the game plays.</dd>
+      <dt>Colour grading</dt><dd>A new colour look on eight levels.</dd>
+      <dt>Water, glow and sun shadows</dt><dd>The newest additions, still being checked on the handheld.</dd>
+    </dl>
+  </section>
+
+  <footer>
+    <p>This is an unofficial fan project with no connection to Lucasfilm, Factor 5 or Nintendo. The game and its images belong to their owners. You need your own copy of the game to use the port.</p>
+  </footer>
+</main>
+<script src="compare.js"></script>
+</body>
+</html>

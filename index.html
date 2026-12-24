@@ -3,81 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rogue Squadron 64, native port</title>
+<title>Rogue Squadron 64, native port and remaster</title>
+<meta name="description" content="The 1998 Nintendo 64 game running natively on a two-screen Android handheld and on Linux with a remastered look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <header>
-    <h1>Rogue Squadron, running natively</h1>
-    <p>The 1998 Nintendo 64 flight game on a two-screen Android handheld and on Linux, with no emulator.</p>
-    <p><a href="https://github.com/KramerJeff/rogue_squadron64_port">Read the code on GitHub</a></p>
-  </header>
-
-  <section aria-labelledby="compare-title">
-    <h2 id="compare-title">Drag to compare</h2>
-    <p>Each pair is the same moment of flight.</p>
-    <div class="scenes" role="group" aria-label="Scene">
-      <button type="button" data-scene="hoth" aria-pressed="true">Hoth</button>
-      <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
-      <button type="button" data-scene="nonnah" aria-pressed="false">The Nonnah</button>
-      <button type="button" data-scene="gerrard" aria-pressed="false">Gerrard V</button>
+  <section id="remaster" class="remaster compare" data-scene="gerrard" aria-label="Remaster">
+    <div class="stage">
+      <header>
+        <h1>Thor Squadron 64</h1>
+        <nav aria-label="Page">
+          <a href="#changes">Remaster</a>
+          <a href="#screens">Two screens</a>
+          <a href="#water">Water</a>
+          <a href="#buildings">Buildings</a>
+          <a href="#code">Code</a>
+        </nav>
+      </header>
+      <div class="viewer">
+        <img class="right" src="images/gerrard_remaster.jpg" alt="Gerrard V, Remaster" width="1600" height="900">
+        <img class="left" src="images/gerrard_n64.jpg" alt="Gerrard V, Original N64" width="1600" height="900">
+        <span class="tag tag-left">Original N64</span>
+        <span class="tag tag-right">Remaster</span>
+        <div class="divider" aria-hidden="true"></div>
+        <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between the two versions">
+      </div>
+      <div class="console">
+        <p class="lead">The 1998 Nintendo 64 game, remastered and running natively on a two-screen Android handheld and on Linux.</p>
+        <div class="scenes" role="group" aria-label="Level">
+          <button type="button" data-scene="gerrard" aria-pressed="true">Gerrard V</button>
+          <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
+          <button type="button" data-scene="hoth" aria-pressed="false">Hoth</button>
+          <button type="button" data-scene="nonnah" aria-pressed="false">The Nonnah</button>
+        </div>
+        <div class="sides">
+          <label>Left
+            <select data-side="left">
+            <option value="n64" selected>Original N64</option>
+            <option value="hd">HD textures</option>
+            <option value="remaster">Remaster</option>
+            </select>
+          </label>
+          <label>Right
+            <select data-side="right">
+            <option value="n64">Original N64</option>
+            <option value="hd">HD textures</option>
+            <option value="remaster" selected>Remaster</option>
+            </select>
+          </label>
+        </div>
+      </div>
     </div>
-    <div class="viewer">
-      <img id="right-image" src="images/hoth_remaster.jpg" alt="" width="960" height="720">
-      <img id="left-image" src="images/hoth_n64.jpg" alt="" width="960" height="720">
-      <div class="divider" aria-hidden="true"></div>
-      <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Divider position">
+    <div id="changes" class="changes">
+      <div class="intro">
+        <h2>What the remaster changes</h2>
+        <div>
+          <p>One button flips between the two looks while you play, and each part can be set on its own.</p>
+          <p>The N64 pictures are drawn at 240 lines, like the console, and widened to 16:9 to match.</p>
+        </div>
+      </div>
+      <ul class="pairs">
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_textures_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_textures_n64.jpg" alt="Close-up of a Rebel transport on Hoth, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster textures">
+          </div>
+          <h3>Textures</h3>
+          <p>Sharper ground, craft and skies. The pack is not shared, but the tools to build it from your own copy of the game are in the project.</p>
+        </li>
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_colour_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_colour_n64.jpg" alt="Close-up of an X-wing over the dunes at Mos Eisley, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster colour">
+          </div>
+          <h3>Colour</h3>
+          <p>New colour grading on eight levels, from Mos Eisley to Hoth.</p>
+        </li>
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_shadows_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_shadows_n64.jpg" alt="Close-up of a snowspeeder and its shadow on Hoth, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster shadows">
+          </div>
+          <h3>Shadows</h3>
+          <p>The sun casts real shadows from your craft, or from everything.</p>
+        </li>
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_glow_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_glow_n64.jpg" alt="Close-up of an X-wing and its engines at Gerrard V, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster glow">
+          </div>
+          <h3>Glow</h3>
+          <p>Light spills from engines, laser bolts and fire.</p>
+        </li>
+      </ul>
     </div>
-    <div class="sides">
-      <label>Left side
-        <select id="left-version">
-          <option value="n64" selected>Original N64</option>
-          <option value="hd">HD textures, high resolution</option>
-          <option value="remaster">Remaster</option>
-        </select>
-      </label>
-      <label>Right side
-        <select id="right-version">
-          <option value="n64">Original N64</option>
-          <option value="hd">HD textures, high resolution</option>
-          <option value="remaster" selected>Remaster</option>
-        </select>
-      </label>
-    </div>
-    <p class="note">The remaster view includes the HD textures. The texture pack is not shared: you build your own from your ROM.</p>
   </section>
 
-  <section class="split" aria-labelledby="screens-title">
+  <section id="screens" class="screens" aria-labelledby="screens-title">
+    <div class="screens-text">
     <div>
-      <h2 id="screens-title">A second screen with a job</h2>
-      <p>The radar, objectives, shields, lives and secondary weapon move to the bottom screen, so the top one is clear for flying. One button switches to a page showing how close you are to each medal.</p>
+      <h2 id="screens-title">Two screens, one clear view</h2>
+      <div>
+        <p>On the handheld the radar, objectives, shields, lives and secondary weapon move to the bottom screen. The top one is left for flying.</p>
+        <p>One button swaps the bottom screen to a page that shows how close you are to each medal.</p>
+      </div>
     </div>
-    <figure>
-      <img src="images/bottom_screen_mockup.png" alt="Bottom screen design: a large radar beside objectives, shields, lives and torpedoes" width="1240" height="1080">
-      <figcaption>The design the bottom screen was built from.</figcaption>
+    <div class="options">
+      <h3>Display options</h3>
+      <table>
+        <tbody>
+          <tr><th scope="row">Resolution</th><td>The N64’s 320 by 240, or every pixel your screen has</td></tr>
+          <tr><th scope="row">Widescreen</th><td>16:9 or the whole display, without stretching</td></tr>
+          <tr><th scope="row">60 frames a second</th><td>Smoother flight, with the world moving at the same speed</td></tr>
+          <tr><th scope="row">Draw distance</th><td>See further without changing how the game plays</td></tr>
+          <tr><th scope="row">Smoother edges</th><td>Two or four times anti-aliasing, and supersampling for thin detail</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+    <figure class="handheld">
+      <div class="thor">
+        <svg viewBox="0 0 1500 1800" aria-hidden="true">
+        <defs>
+          <linearGradient id="thor-shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f5f1"/><stop offset="1" stop-color="#dcd9d2"/></linearGradient>
+          <linearGradient id="thor-barrel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aaa7a0"/><stop offset=".35" stop-color="#fbfaf7"/><stop offset="1" stop-color="#a6a39c"/></linearGradient>
+          <linearGradient id="thor-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dedbd4"/></linearGradient>
+          <radialGradient id="thor-stick" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#7c7e84"/><stop offset=".7" stop-color="#8f9197"/><stop offset="1" stop-color="#62646a"/></radialGradient>
+        </defs>
+        <rect width="1500" height="890" rx="62" fill="url(#thor-shell)"/>
+        <rect x="14" y="14" width="1472" height="852" rx="50" fill="#08080a"/>
+        <path d="M0 930h1500v790a80 80 0 0 1-80 80H80a80 80 0 0 1-80-80z" fill="#b4b1aa"/>
+        <path d="M0 930h1500v770a80 80 0 0 1-80 80H80a80 80 0 0 1-80-80z" fill="url(#thor-shell)"/>
+        <rect y="876" width="1500" height="84" rx="26" fill="url(#thor-barrel)"/>
+        <path d="M176 876v84M1324 876v84" stroke="#77746e" stroke-width="4"/>
+        <rect x="362" y="998" width="776" height="680" rx="12" fill="#08080a"/>
+        <circle cx="188" cy="1130" r="84" fill="#cfccc5"/>
+        <circle cx="188" cy="1130" r="76" fill="#7fe3ee"/>
+        <circle cx="188" cy="1130" r="65" fill="#55575c"/>
+        <circle cx="188" cy="1127" r="52" fill="url(#thor-stick)" stroke="#3d3f44" stroke-width="3"/>
+        <circle cx="188" cy="1370" r="96" fill="#d3d0c9"/>
+        <path d="M162 1290h52a8 8 0 0 1 8 8v38h38a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8h-38v38a8 8 0 0 1-8 8h-52a8 8 0 0 1-8-8v-38h-38a8 8 0 0 1-8-8v-52a8 8 0 0 1 8-8h38v-38a8 8 0 0 1 8-8z" fill="url(#thor-key)" stroke="#aeaba4" stroke-width="2"/>
+        <circle cx="1312" cy="1130" r="104" fill="#d3d0c9"/>
+        <g font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#77746e">
+          <circle cx="1312" cy="1072" r="29" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+          <text x="1312" y="1082">X</text>
+          <circle cx="1254" cy="1130" r="29" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+          <text x="1254" y="1140">Y</text>
+          <circle cx="1370" cy="1130" r="29" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+          <text x="1370" y="1140">A</text>
+          <circle cx="1312" cy="1188" r="29" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+          <text x="1312" y="1198">B</text>
+        </g>
+        <circle cx="1312" cy="1370" r="84" fill="#cfccc5"/>
+        <circle cx="1312" cy="1370" r="76" fill="#7fe3ee"/>
+        <circle cx="1312" cy="1370" r="65" fill="#55575c"/>
+        <circle cx="1312" cy="1367" r="52" fill="url(#thor-stick)" stroke="#3d3f44" stroke-width="3"/>
+        <circle cx="312" cy="1010" r="15" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+        <circle cx="1188" cy="1010" r="15" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+        <circle cx="288" cy="1590" r="15" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+        <circle cx="1212" cy="1590" r="15" fill="url(#thor-key)" stroke="#b9b6af" stroke-width="2"/>
+        <path d="M100 1590h120M1280 1590h120" stroke="#57555a" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+        <img class="top-screen" src="images/thor_top.jpg" alt="Top screen: a V-wing low over the Calamari sea with its squadron ahead and nothing covering the view but the aiming ring" width="1280" height="720" loading="lazy">
+        <img class="bottom-screen" src="images/thor_bottom.jpg" alt="Bottom screen: a large orange-ringed radar beside the objectives, lives and missiles" width="1240" height="1080" loading="lazy">
+      </div>
+      <img class="closeup" src="images/thor_bottom.jpg" alt="The bottom screen again, larger" width="1240" height="1080" loading="lazy">
+      <figcaption>The AYN Thor, with its two screens drawn to scale. Both pictures come from the same frame of the port.</figcaption>
     </figure>
   </section>
 
-  <section aria-labelledby="extras-title">
-    <h2 id="extras-title">What you can turn on</h2>
-    <dl>
-      <dt>Full resolution</dt><dd>Draws at the screen's size instead of 320x240.</dd>
-      <dt>Widescreen</dt><dd>16:9 or the whole display, without stretching.</dd>
-      <dt>60 frames a second</dt><dd>Smoother flight, with the world moving at the same speed.</dd>
-      <dt>Longer draw distance</dt><dd>See further without changing how the game plays.</dd>
-      <dt>Colour grading</dt><dd>A new colour look on eight levels.</dd>
-      <dt>Water, glow and sun shadows</dt><dd>The newest additions, still being checked on the handheld.</dd>
-    </dl>
+  <section id="water" class="water" aria-labelledby="water-title">
+    <div class="intro">
+      <h2 id="water-title">New water for four levels</h2>
+      <div>
+        <p>On the N64 the sea was a painted picture, swapped eight times a second. The new water has ripples that drift, far water that takes the colour of the sky, and glints where it catches the light.</p>
+        <p>Only the drawing changed. You still fly over, and crash into, the original waves.</p>
+      </div>
+    </div>
+
+    <div class="beside">
+    <div class="compare" data-prefix="water_">
+      <div class="viewer">
+        <img class="right" data-version="new" data-label="New water" src="images/water_calamari_new.jpg" alt="Calamari, New water" width="1600" height="900">
+        <img class="left" data-version="original" data-label="Original water" src="images/water_calamari_original.jpg" alt="Calamari, Original water" width="1600" height="900">
+        <span class="tag tag-left">Original water</span>
+        <span class="tag tag-right">New water</span>
+        <div class="divider" aria-hidden="true"></div>
+        <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between original and new water">
+      </div>
+      <div class="controls">
+        <div class="scenes" role="group" aria-label="Sea to compare">
+          <button type="button" data-scene="calamari" aria-pressed="true">Calamari</button>
+          <button type="button" data-scene="nonnah" aria-pressed="false">The Nonnah</button>
+        </div>
+        <p>Both sides are the port at full resolution, so the water is the main difference.</p>
+      </div>
+    </div>
+
+    <p class="status">The new water is built and is waiting for a last check on the handheld. Until then the remaster setting uses a calmer version, and you switch this one on yourself.</p>
+    </div>
+
+    <figure class="tide">
+      <figcaption>
+        <p><strong>Original waves</strong> Every point sits at a whole-number height, so the sea has five to nine levels and moves in steps.</p>
+        <p><strong>New waves</strong> The same formula, drawn sixteen times finer.</p>
+      </figcaption>
+      <canvas id="tide" role="img" aria-label="Side view of one wave. The left half moves in coarse steps, the right half moves smoothly."></canvas>
+    </figure>
   </section>
 
-  <footer>
-    <p>This is an unofficial fan project with no connection to Lucasfilm, Factor 5 or Nintendo. The game and its images belong to their owners. You need your own copy of the game to use the port.</p>
-  </footer>
+  <section id="buildings" class="buildings" aria-labelledby="buildings-title">
+    <div class="sand">
+      <div class="intro">
+        <h2 id="buildings-title">Buildings are next</h2>
+        <div>
+          <p>This part is unfinished. 30 of the game’s 84 buildings have a new design, and none are in the game yet.</p>
+          <p>Every picture in this section is a render of a design, not the game running.</p>
+        </div>
+      </div>
+      <ul class="lineup">
+        <li class="b-cantina"><img src="images/design_cantina.jpg" alt="Cantina: three joined domed halls with a red striped awning" width="720" height="540" loading="lazy"><h3>Cantina</h3><p>44 triangles today, 1,183 up close in the new design</p></li>
+        <li class="b-tower"><img src="images/design_watchtower.jpg" alt="Watchtower: a tall square tower with a railing and louvred top" width="720" height="540" loading="lazy"><h3>Watchtower</h3><p>32 today, 929 new</p></li>
+        <li class="b-bay"><img src="images/design_docking_bay.jpg" alt="Docking bay: an open round landing pit with buttressed walls" width="720" height="540" loading="lazy"><h3>Docking bay</h3><p>29 today, 1,815 new</p></li>
+        <li class="b-dome"><img src="images/design_domed_house.jpg" alt="Domed house: a ribbed dome over a square house with an orange awning" width="720" height="540" loading="lazy"><h3>Domed house</h3><p>30 today, 959 new</p></li>
+      </ul>
+      <div class="beside">
+        <img class="vista" src="images/design_town_aerial.jpg" alt="Design render of Mos Eisley from the air, with a watchtower in front and domed houses in rows" width="1600" height="900" loading="lazy">
+        <p class="status">Mos Eisley, laid out with the new designs.</p>
+      </div>
+    </div>
+
+    <div class="night">
+      <div class="beside">
+        <img class="vista" src="images/design_city_sky.jpg" alt="Design render of Corellia at night, with lit skyscrapers between dark hills" width="1600" height="900" loading="lazy">
+        <div>
+          <h3>Corellia gets its skyline</h3>
+          <p>Six of Corellia’s eight buildings are ten-triangle boxes in the original. The new designs step back as they rise, and their windows are lit.</p>
+        </div>
+      </div>
+      <div class="skyline">
+        <p id="skyline-note">Each tower is a level and each floor is one kind of building. Lit floors have a new design. Some buildings appear in several levels, so the floors add up to more than 84.</p>
+        <ul aria-describedby="skyline-note">
+        <li style="--floors: 12; --lit: 10"><span class="tower" aria-hidden="true"></span><span class="level">Ambush at Mos Eisley</span><span class="count">10 of 12</span></li>
+        <li style="--floors: 2; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Rendezvous on Barkhesh</span><span class="count">1 of 2</span></li>
+        <li style="--floors: 8; --lit: 8"><span class="tower" aria-hidden="true"></span><span class="level">Defection at Corellia</span><span class="count">8 of 8</span></li>
+        <li style="--floors: 8; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Liberation of Gerrard V</span><span class="count">0 of 8</span></li>
+        <li style="--floors: 4; --lit: 2"><span class="tower" aria-hidden="true"></span><span class="level">The Jade Moon</span><span class="count">2 of 4</span></li>
+        <li style="--floors: 9; --lit: 5"><span class="tower" aria-hidden="true"></span><span class="level">Imperial Construction Yards</span><span class="count">5 of 9</span></li>
+        <li style="--floors: 12; --lit: 12"><span class="tower" aria-hidden="true"></span><span class="level">Assault on Kile II</span><span class="count">12 of 12</span></li>
+        <li style="--floors: 3; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Rescue on Kessel</span><span class="count">1 of 3</span></li>
+        <li style="--floors: 5; --lit: 2"><span class="tower" aria-hidden="true"></span><span class="level">Prisons of Kessel</span><span class="count">2 of 5</span></li>
+        <li style="--floors: 10; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Battle Above Taloraan</span><span class="count">0 of 10</span></li>
+        <li style="--floors: 4; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Escape from Fest</span><span class="count">1 of 4</span></li>
+        <li style="--floors: 7; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Blockade on Chandrila</span><span class="count">0 of 7</span></li>
+        <li style="--floors: 7; --lit: 3"><span class="tower" aria-hidden="true"></span><span class="level">Raid on Sullust</span><span class="count">3 of 7</span></li>
+        <li style="--floors: 5; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Moff Seerdon’s Revenge</span><span class="count">1 of 5</span></li>
+        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Battle of Calamari</span><span class="count">0 of 5</span></li>
+        <li style="--floors: 4; --lit: 3"><span class="tower" aria-hidden="true"></span><span class="level">Beggar’s Canyon</span><span class="count">3 of 4</span></li>
+        <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Death Star Trench Run</span><span class="count">0 of 4</span></li>
+        <li style="--floors: 2; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Battle of Hoth</span><span class="count">1 of 2</span></li>
+        <li style="--floors: 9; --lit: 7"><span class="tower" aria-hidden="true"></span><span class="level">AT-ST level</span><span class="count">7 of 9</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="code" class="code" aria-labelledby="code-title">
+    <h2 id="code-title">Built from the game’s own code</h2>
+    <div class="columns">
+      <p>The game’s code was recovered as C by a decompilation project, then compiled for modern machines. The port replaces the N64 underneath it, including Factor 5’s custom graphics and sound engines.</p>
+      <p>The decompilation was started by Taggerung in 2024, with function names contributed by Michael Frye. The project holds no game code or art from the cartridge, so you need your own copy of the game.</p>
+    </div>
+    <p><a class="big-link" href="https://github.com/KramerJeff/rogue_squadron64_port">Read the code on GitHub</a></p>
+  </section>
 </main>
+
+<footer>
+  <p>An unofficial fan project with no connection to Lucasfilm, Factor 5 or Nintendo. The game and its images belong to their owners.</p>
+</footer>
+<script src="waves.js"></script>
+<script src="page.js"></script>
 <script src="compare.js"></script>
 </body>
 </html>

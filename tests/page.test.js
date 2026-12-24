@@ -89,3 +89,8 @@ test('each remaster change has its own slider', () => {
   assert.equal([...pairs.matchAll(/class="wipe"/g)].length, 4);
   assert.ok(!pairs.includes('data-scene'));
 });
+
+test('the tab title starts with the name in the heading', () => {
+  const heading = html.match(/<h1>([^<]+)<\/h1>/)[1];
+  assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].startsWith(heading));
+});

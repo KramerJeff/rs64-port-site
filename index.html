@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thor Squadron 64, native port and remaster</title>
-<meta name="description" content="The 1998 Nintendo 64 game running natively on a two-screen Android handheld and on Linux with a remastered look.">
+<meta name="description" content="The 1998 Nintendo 64 game running natively on a two-screen Android handheld, Linux and Windows with a remastered look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=Atkinson+Hyperlegible+Next:wght@400;600&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@
         <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between the two versions">
       </div>
       <div class="console">
-        <p class="lead">The 1998 Nintendo 64 game, remastered and running natively on a two-screen Android handheld and on Linux.</p>
+        <p class="lead">The 1998 Nintendo 64 game, remastered and running natively on a two-screen Android handheld, Linux and Windows.</p>
         <div class="scenes" role="group" aria-label="Level">
           <button type="button" data-scene="gerrard" aria-pressed="true">Gerrard V</button>
           <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
@@ -83,14 +83,38 @@
         <li class="compare">
           <div class="viewer">
             <img class="right" src="images/detail_colour_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
-            <img class="left" src="images/detail_colour_n64.jpg" alt="Close-up of an X-wing over the dunes at Mos Eisley, original N64" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_colour_n64.jpg" alt="Close-up of an X-wing above the town of Mos Eisley, original N64" width="1000" height="750" loading="lazy">
             <span class="tag tag-left">N64</span>
             <span class="tag tag-right">Remaster</span>
             <div class="divider" aria-hidden="true"></div>
             <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster colour">
           </div>
           <h3>Colour</h3>
-          <p>New colour grading on eight levels, from Mos Eisley to Hoth.</p>
+          <p>New colour grading on all 20 mission levels.</p>
+        </li>
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_sky_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_sky_n64.jpg" alt="Close-up of the sky and moon over Barkhesh, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster sky">
+          </div>
+          <h3>Sky</h3>
+          <p>New drifting clouds over Mos Eisley, Barkhesh, the Nonnah and both Kessel levels. Other levels keep their own sky.</p>
+        </li>
+        <li class="compare">
+          <div class="viewer">
+            <img class="right" src="images/detail_ground_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_ground_n64.jpg" alt="Close-up of a dune at Mos Eisley, original N64" width="1000" height="750" loading="lazy">
+            <span class="tag tag-left">N64</span>
+            <span class="tag tag-right">Remaster</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster ground">
+          </div>
+          <h3>Ground</h3>
+          <p>Fine bumps catch the light on the ground of every level. The shape you fly over is unchanged.</p>
         </li>
         <li class="compare">
           <div class="viewer">
@@ -107,7 +131,7 @@
         <li class="compare">
           <div class="viewer">
             <img class="right" src="images/detail_glow_remaster.jpg" alt="The same close-up, remaster" width="1000" height="750" loading="lazy">
-            <img class="left" src="images/detail_glow_n64.jpg" alt="Close-up of an X-wing and its engines at Gerrard V, original N64" width="1000" height="750" loading="lazy">
+            <img class="left" src="images/detail_glow_n64.jpg" alt="Close-up of green laser bolts in the sky over Gerrard V, original N64" width="1000" height="750" loading="lazy">
             <span class="tag tag-left">N64</span>
             <span class="tag tag-right">Remaster</span>
             <div class="divider" aria-hidden="true"></div>
@@ -138,6 +162,16 @@
           <tr><th scope="row">60 frames a second</th><td>Smoother flight, with the world moving at the same speed</td></tr>
           <tr><th scope="row">Draw distance</th><td>See further without changing how the game plays</td></tr>
           <tr><th scope="row">Smoother edges</th><td>Two or four times anti-aliasing, and supersampling for thin detail</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="options">
+      <h3>Controls</h3>
+      <table>
+        <tbody>
+          <tr><th scope="row">Buttons</th><td>Move any of the ten N64 buttons, the bottom screen switch and the look switch</td></tr>
+          <tr><th scope="row">Stick</th><td>Five dead zones, a straight or smooth response, and inverted Y</td></tr>
+          <tr><th scope="row">Rumble</th><td>The handheld shakes where the N64 Rumble Pak did</td></tr>
         </tbody>
       </table>
     </div>
@@ -236,54 +270,67 @@
   <section id="buildings" class="buildings" aria-labelledby="buildings-title">
     <div class="sand">
       <div class="intro">
-        <h2 id="buildings-title">Buildings are next</h2>
+        <h2 id="buildings-title">New buildings, now in the game</h2>
         <div>
-          <p>This part is unfinished. 30 of the game’s 84 buildings have a new design, and none are in the game yet.</p>
-          <p>Every picture in this section is a render of a design, not the game running.</p>
+          <p>36 of the game’s 84 kinds of building have a new model, and the remaster setting turns them on.</p>
+          <p>Only the drawing changed. What you crash into, the damage and the wrecks are still the original’s.</p>
         </div>
       </div>
-      <ul class="lineup">
-        <li class="b-cantina"><img src="images/design_cantina.jpg" alt="Cantina: three joined domed halls with a red striped awning" width="720" height="540" loading="lazy"><h3>Cantina</h3><p>44 triangles today, 1,183 up close in the new design</p></li>
-        <li class="b-tower"><img src="images/design_watchtower.jpg" alt="Watchtower: a tall square tower with a railing and louvred top" width="720" height="540" loading="lazy"><h3>Watchtower</h3><p>32 today, 929 new</p></li>
-        <li class="b-bay"><img src="images/design_docking_bay.jpg" alt="Docking bay: an open round landing pit with buttressed walls" width="720" height="540" loading="lazy"><h3>Docking bay</h3><p>29 today, 1,815 new</p></li>
-        <li class="b-dome"><img src="images/design_domed_house.jpg" alt="Domed house: a ribbed dome over a square house with an orange awning" width="720" height="540" loading="lazy"><h3>Domed house</h3><p>30 today, 959 new</p></li>
-      </ul>
       <div class="beside">
-        <img class="vista" src="images/design_town_aerial.jpg" alt="Design render of Mos Eisley from the air, with a watchtower in front and domed houses in rows" width="1600" height="900" loading="lazy">
-        <p class="status">Mos Eisley, laid out with the new designs.</p>
+        <div class="compare" data-prefix="buildings_">
+          <div class="viewer">
+            <img class="right" data-version="new" data-label="New" src="images/buildings_corellia_new.jpg" alt="Corellia, New" width="1600" height="900" loading="lazy">
+            <img class="left" data-version="original" data-label="Original" src="images/buildings_corellia_original.jpg" alt="Corellia, Original" width="1600" height="900" loading="lazy">
+            <span class="tag tag-left">Original</span>
+            <span class="tag tag-right">New</span>
+            <div class="divider" aria-hidden="true"></div>
+            <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between original and new buildings">
+          </div>
+          <div class="controls">
+            <div class="scenes" role="group" aria-label="Place to compare">
+              <button type="button" data-scene="corellia" aria-pressed="true">Corellia</button>
+              <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
+              <button type="button" data-scene="taloraan" aria-pressed="false">Taloraan</button>
+              <button type="button" data-scene="gerrard" aria-pressed="false">Gerrard V</button>
+            </div>
+            <p>Both sides are the port with the remaster on, so only the buildings differ.</p>
+          </div>
+        </div>
+        <p class="status">Mos Eisley and Corellia have been flown on the handheld. Taloraan and Gerrard V have only been checked on a desktop so far.</p>
       </div>
+      <ul class="lineup">
+        <li><img src="images/design_cantina.jpg" alt="Cantina: three joined domed halls with a red striped awning" width="720" height="540" loading="lazy"><h3>Cantina</h3><p>44 triangles on the N64, 1,484 now</p></li>
+        <li><img src="images/design_watchtower.jpg" alt="Watchtower: a tall square tower with a louvred top" width="720" height="540" loading="lazy"><h3>Watchtower</h3><p>32 triangles on the N64, 2,016 now</p></li>
+        <li><img src="images/design_docking_bay.jpg" alt="Docking bay: an open round landing pit in a square walled block" width="720" height="540" loading="lazy"><h3>Docking bay</h3><p>29 triangles on the N64, 1,670 now</p></li>
+        <li><img src="images/design_domed_house.jpg" alt="Domed house: a ribbed dome over a square house with an orange awning" width="720" height="540" loading="lazy"><h3>Domed house</h3><p>30 triangles on the N64, 1,050 now</p></li>
+      </ul>
+      <p class="renders">These four are renders of the models, not the game running.</p>
     </div>
 
     <div class="night">
-      <div class="beside">
-        <img class="vista" src="images/design_city_sky.jpg" alt="Design render of Corellia at night, with lit skyscrapers between dark hills" width="1600" height="900" loading="lazy">
-        <div>
-          <h3>Corellia gets its skyline</h3>
-          <p>Six of Corellia’s eight buildings are ten-triangle boxes in the original. The new designs step back as they rise, and their windows are lit.</p>
-        </div>
-      </div>
       <div class="skyline">
-        <p id="skyline-note">Each tower is a level and each floor is one kind of building. Lit floors have a new design. Some buildings appear in several levels, so the floors add up to more than 84.</p>
+        <h3>48 kinds still to go</h3>
+        <p id="skyline-note">Each tower is a level and each floor is one kind of building. Lit floors have a new model in the game. Some buildings appear in several levels, so the floors add up to more than 84.</p>
         <ul aria-describedby="skyline-note">
         <li style="--floors: 12; --lit: 10"><span class="tower" aria-hidden="true"></span><span class="level">Ambush at Mos Eisley</span><span class="count">10 of 12</span></li>
-        <li style="--floors: 2; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Rendezvous on Barkhesh</span><span class="count">1 of 2</span></li>
+        <li style="--floors: 2; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Rendezvous on Barkhesh</span><span class="count">0 of 2</span></li>
         <li style="--floors: 8; --lit: 8"><span class="tower" aria-hidden="true"></span><span class="level">Defection at Corellia</span><span class="count">8 of 8</span></li>
-        <li style="--floors: 8; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Liberation of Gerrard V</span><span class="count">0 of 8</span></li>
-        <li style="--floors: 4; --lit: 2"><span class="tower" aria-hidden="true"></span><span class="level">The Jade Moon</span><span class="count">2 of 4</span></li>
-        <li style="--floors: 9; --lit: 5"><span class="tower" aria-hidden="true"></span><span class="level">Imperial Construction Yards</span><span class="count">5 of 9</span></li>
-        <li style="--floors: 12; --lit: 12"><span class="tower" aria-hidden="true"></span><span class="level">Assault on Kile II</span><span class="count">12 of 12</span></li>
-        <li style="--floors: 3; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Rescue on Kessel</span><span class="count">1 of 3</span></li>
-        <li style="--floors: 5; --lit: 2"><span class="tower" aria-hidden="true"></span><span class="level">Prisons of Kessel</span><span class="count">2 of 5</span></li>
-        <li style="--floors: 10; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Battle Above Taloraan</span><span class="count">0 of 10</span></li>
-        <li style="--floors: 4; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Escape from Fest</span><span class="count">1 of 4</span></li>
+        <li style="--floors: 8; --lit: 8"><span class="tower" aria-hidden="true"></span><span class="level">Liberation of Gerrard V</span><span class="count">8 of 8</span></li>
+        <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Jade Moon</span><span class="count">0 of 4</span></li>
+        <li style="--floors: 9; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Imperial Construction Yards</span><span class="count">0 of 9</span></li>
+        <li style="--floors: 12; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Assault on Kile II</span><span class="count">0 of 12</span></li>
+        <li style="--floors: 3; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Rescue on Kessel</span><span class="count">0 of 3</span></li>
+        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Prisons of Kessel</span><span class="count">0 of 5</span></li>
+        <li style="--floors: 10; --lit: 10"><span class="tower" aria-hidden="true"></span><span class="level">Battle Above Taloraan</span><span class="count">10 of 10</span></li>
+        <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Escape from Fest</span><span class="count">0 of 4</span></li>
         <li style="--floors: 7; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Blockade on Chandrila</span><span class="count">0 of 7</span></li>
-        <li style="--floors: 7; --lit: 3"><span class="tower" aria-hidden="true"></span><span class="level">Raid on Sullust</span><span class="count">3 of 7</span></li>
-        <li style="--floors: 5; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Moff Seerdon’s Revenge</span><span class="count">1 of 5</span></li>
+        <li style="--floors: 7; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Raid on Sullust</span><span class="count">0 of 7</span></li>
+        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Moff Seerdon’s Revenge</span><span class="count">0 of 5</span></li>
         <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Battle of Calamari</span><span class="count">0 of 5</span></li>
         <li style="--floors: 4; --lit: 3"><span class="tower" aria-hidden="true"></span><span class="level">Beggar’s Canyon</span><span class="count">3 of 4</span></li>
         <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Death Star Trench Run</span><span class="count">0 of 4</span></li>
-        <li style="--floors: 2; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Battle of Hoth</span><span class="count">1 of 2</span></li>
-        <li style="--floors: 9; --lit: 7"><span class="tower" aria-hidden="true"></span><span class="level">AT-ST level</span><span class="count">7 of 9</span></li>
+        <li style="--floors: 2; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Battle of Hoth</span><span class="count">0 of 2</span></li>
+        <li style="--floors: 9; --lit: 6"><span class="tower" aria-hidden="true"></span><span class="level">AT-ST level</span><span class="count">6 of 9</span></li>
         </ul>
       </div>
     </div>
@@ -295,6 +342,7 @@
       <p>The game’s code was recovered as C by a decompilation project, then compiled for modern machines. The port replaces the N64 underneath it, including Factor 5’s custom graphics and sound engines.</p>
       <p>The decompilation was started by Taggerung in 2024, with function names contributed by Michael Frye. The project holds no game code or art from the cartridge, so you need your own copy of the game.</p>
     </div>
+    <p>There are builds for Android, Linux and Windows. The Windows one is new: you compile it yourself, and its sound and gamepad support have not been checked yet.</p>
     <p><a class="big-link" href="https://github.com/KramerJeff/rogue_squadron64_port">Read the code on GitHub</a></p>
   </section>
 </main>

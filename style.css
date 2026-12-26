@@ -76,11 +76,11 @@ option { color: #111; background: #fff; }
 }
 .wipe { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .viewer:has(.wipe:focus-visible) { outline: 4px solid #fff; outline-offset: -8px; }
-.tag { position: absolute; bottom: 1.25rem; font: 750 clamp(1rem, 1.8vw, 1.6rem)/1 var(--display); font-stretch: 130%; white-space: nowrap; text-shadow: 0 1px 14px rgb(0 20 34 / .9); }
+.tag { position: absolute; color: #fff; bottom: 1.25rem; font: 750 clamp(1rem, 1.8vw, 1.6rem)/1 var(--display); font-stretch: 130%; white-space: nowrap; text-shadow: 0 1px 14px rgb(0 20 34 / .9); }
 .tag-left { right: calc(100% - var(--wipe) + 1.25rem); text-align: right; }
 .tag-right { left: calc(var(--wipe) + 1.25rem); }
 .pairs .viewer { aspect-ratio: 4 / 3; }
-.water .tag { font-size: 1rem; }
+.water .tag, .buildings .tag { font-size: 1rem; }
 .pairs .tag { bottom: 1rem; font-size: 1rem; }
 .pairs .tag-left { right: calc(100% - var(--wipe) + .8rem); }
 .pairs .tag-right { left: calc(var(--wipe) + .8rem); }
@@ -104,11 +104,10 @@ option { color: #111; background: #fff; }
 .lineup img { width: 100%; mask: radial-gradient(closest-side, #000 78%, transparent); }
 .lineup h3, .lineup p { text-align: center; margin-inline: auto; }
 .lineup h3 { margin-top: 0; font-size: clamp(1rem, 1.5vw, 1.5rem); }
-.vista { width: 100%; height: auto; }
+.renders { margin: 1.5rem auto 0; padding: 0 var(--gutter); text-align: center; }
 
 .night { background: var(--night); color: #dfe4f2; padding-bottom: clamp(4rem, 9vw, 8rem); }
-.night .beside { margin-top: 0; padding-top: clamp(4rem, 8vw, 7rem); }
-.night .beside h3 { margin-bottom: 1.25rem; font-size: clamp(1.8rem, 3vw, 2.9rem); font-stretch: 150%; font-weight: 850; line-height: 1; }
+.skyline h3 { margin-bottom: 1.25rem; font-size: clamp(1.8rem, 3vw, 2.9rem); font-stretch: 150%; font-weight: 850; line-height: 1; }
 .skyline { padding: clamp(3rem, 7vw, 6rem) var(--gutter) 0; }
 .skyline ul { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(19, 1fr); gap: 0 .6rem; }
 .skyline li { display: grid; grid-template-rows: 21rem auto auto; }
@@ -179,7 +178,7 @@ footer { padding: 2.5rem var(--gutter); color: #a7a49b; font-size: 1rem; }
   .handheld { margin-inline: calc(-1 * var(--gutter) + .4rem); }
   .closeup { display: block; width: 100%; height: auto; margin-top: 1rem; }
   .handheld figcaption { padding-inline: var(--gutter); }
-  .tag, .water .tag, .pairs .tag { font-size: .85rem; }
+  .tag, .water .tag, .buildings .tag, .pairs .tag { font-size: .85rem; }
   .tag-left { right: calc(100% - var(--wipe) + .8rem); }
   .tag-right { left: calc(var(--wipe) + .8rem); }
   .sides { width: 100%; }

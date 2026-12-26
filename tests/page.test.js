@@ -36,11 +36,57 @@ test('every picture has alt text and a size', () => {
   }
 });
 
-test('the buildings are shown as unfinished designs', () => {
+test('the buildings are described as in the game', () => {
   const buildings = section('buildings');
-  assert.match(buildings, /30 of the game’s 84 buildings/);
-  assert.match(buildings, /none are in the game yet/);
-  for (const [, file] of buildings.matchAll(/src="([^"]+)"/g)) assert.match(file, /^images\/design_/);
+  assert.match(buildings, /36 of the game’s 84 kinds of building/);
+  assert.ok(!html.includes('none are in the game yet'));
+  assert.ok(!html.includes('Buildings are next'));
+});
+
+test('the buildings comparison shows all four places before and after', () => {
+  const buildings = section('buildings');
+  const scenes = [...buildings.matchAll(/<button[^>]*data-scene="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(scenes, ['corellia', 'mos_eisley', 'taloraan', 'gerrard']);
+  for (const scene of scenes) {
+    for (const version of ['original', 'new']) {
+      assert.ok(fs.existsSync(path.join(root, `images/buildings_${scene}_${version}.jpg`)), `${scene} ${version}`);
+    }
+  }
+});
+
+test('building renders are labelled as renders', () => {
+  const buildings = section('buildings');
+  assert.ok(buildings.includes('images/design_'));
+  assert.match(buildings, /renders of the models/);
+});
+
+test('the towers count the buildings that are in the game', () => {
+  const lit = Object.fromEntries(
+    [...html.matchAll(/--lit:\s*(\d+)"[\s\S]*?class="level">([^<]+)<[\s\S]*?class="count">(\d+) of/g)]
+      .map(([, value, level, count]) => {
+        assert.equal(value, count, level);
+        return [level, Number(value)];
+      })
+      .filter(([, value]) => value > 0),
+  );
+  assert.deepEqual(lit, {
+    'Ambush at Mos Eisley': 10,
+    'Defection at Corellia': 8,
+    'Liberation of Gerrard V': 8,
+    'Battle Above Taloraan': 10,
+    'Beggar’s Canyon': 3,
+    'AT-ST level': 6,
+  });
+});
+
+test('the page covers skies, ground, colour, controls and Windows', () => {
+  assert.match(section('remaster'), /<h3>Sky<\/h3>/);
+  assert.match(section('remaster'), /<h3>Ground<\/h3>/);
+  assert.match(section('remaster'), /all 20 mission levels/);
+  assert.match(section('screens'), /<h3>Controls<\/h3>/);
+  assert.match(section('remaster').match(/class="lead">([^<]+)</)[1], /Windows/);
+  assert.match(html.match(/name="description" content="([^"]+)"/)[1], /Windows/);
+  assert.match(section('code'), /Windows/);
 });
 
 test('no tower has more finished floors than floors', () => {
@@ -69,7 +115,7 @@ test('the remaster comparison has every picture it can show', () => {
 });
 
 test('each remaster change is shown before and after', () => {
-  for (const change of ['textures', 'colour', 'shadows', 'glow']) {
+  for (const change of ['textures', 'colour', 'sky', 'ground', 'shadows', 'glow']) {
     for (const version of ['n64', 'remaster']) {
       assert.ok(section('remaster').includes(`images/detail_${change}_${version}.jpg`), `${change} ${version}`);
     }
@@ -85,12 +131,18 @@ test('both screens sit inside one open Thor', () => {
 
 test('each remaster change has its own slider', () => {
   const pairs = section('remaster').match(/<ul class="pairs">[\s\S]*?<\/ul>/)[0];
-  assert.equal([...pairs.matchAll(/<li class="compare">/g)].length, 4);
-  assert.equal([...pairs.matchAll(/class="wipe"/g)].length, 4);
+  assert.equal([...pairs.matchAll(/<li class="compare">/g)].length, 6);
+  assert.equal([...pairs.matchAll(/class="wipe"/g)].length, 6);
   assert.ok(!pairs.includes('data-scene'));
 });
 
 test('the tab title starts with the name in the heading', () => {
   const heading = html.match(/<h1>([^<]+)<\/h1>/)[1];
   assert.ok(html.match(/<title>([^<]+)<\/title>/)[1].startsWith(heading));
+});
+
+test('slider labels are white and short enough for a phone', () => {
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  assert.match(css, /\.tag \{[^}]*color: #fff/);
+  for (const [, label] of section('buildings').matchAll(/data-label="([^"]+)"/g)) assert.ok(label.length <= 12, label);
 });

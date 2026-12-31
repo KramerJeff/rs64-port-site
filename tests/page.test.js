@@ -8,12 +8,12 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const section = (id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))?.[0] ?? '';
 
 test('the page has every section', () => {
-  for (const id of ['water', 'buildings', 'remaster', 'screens', 'code']) assert.ok(section(id), id);
+  for (const id of ['water', 'ships', 'buildings', 'remaster', 'screens', 'code']) assert.ok(section(id), id);
 });
 
 test('the remaster comparison leads and water comes later', () => {
   const order = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(order, ['remaster', 'screens', 'water', 'buildings', 'code']);
+  assert.deepEqual(order, ['remaster', 'ships', 'screens', 'water', 'buildings', 'code']);
   assert.ok(section('remaster').includes('<h1'));
   assert.ok(!html.includes('id="sea"'));
 });
@@ -38,15 +38,16 @@ test('every picture has alt text and a size', () => {
 
 test('the buildings are described as in the game', () => {
   const buildings = section('buildings');
-  assert.match(buildings, /36 of the game’s 84 kinds of building/);
+  assert.match(buildings, /57 of the game’s 84 kinds of building/);
+  assert.match(buildings, /27 kinds still to go/);
   assert.ok(!html.includes('none are in the game yet'));
   assert.ok(!html.includes('Buildings are next'));
 });
 
-test('the buildings comparison shows all four places before and after', () => {
+test('the buildings comparison shows all six places before and after', () => {
   const buildings = section('buildings');
   const scenes = [...buildings.matchAll(/<button[^>]*data-scene="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(scenes, ['corellia', 'mos_eisley', 'taloraan', 'gerrard']);
+  assert.deepEqual(scenes, ['thyferra', 'calamari', 'corellia', 'mos_eisley', 'taloraan', 'gerrard']);
   for (const scene of scenes) {
     for (const version of ['original', 'new']) {
       assert.ok(fs.existsSync(path.join(root, `images/buildings_${scene}_${version}.jpg`)), `${scene} ${version}`);
@@ -73,9 +74,16 @@ test('the towers count the buildings that are in the game', () => {
     'Ambush at Mos Eisley': 10,
     'Defection at Corellia': 8,
     'Liberation of Gerrard V': 8,
+    'The Jade Moon': 1,
+    'Imperial Construction Yards': 1,
+    'Assault on Kile II': 12,
+    'Prisons of Kessel': 1,
     'Battle Above Taloraan': 10,
+    'Raid on Sullust': 1,
+    'Moff Seerdon’s Revenge': 5,
+    'The Battle of Calamari': 5,
     'Beggar’s Canyon': 3,
-    'AT-ST level': 6,
+    'AT-ST level': 7,
   });
 });
 
@@ -145,4 +153,35 @@ test('slider labels are white and short enough for a phone', () => {
   const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
   assert.match(css, /\.tag \{[^}]*color: #fff/);
   for (const [, label] of section('buildings').matchAll(/data-label="([^"]+)"/g)) assert.ok(label.length <= 12, label);
+});
+
+test('the ships comparison shows eight craft before and after', () => {
+  const ships = section('ships');
+  const scenes = [...ships.matchAll(/<button[^>]*data-scene="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(scenes, ['xwing', 'ywing', 'awing', 'speeder', 'falcon', 'tie', 'atst', 'atat']);
+  for (const scene of scenes) {
+    for (const version of ['original', 'new']) {
+      assert.ok(fs.existsSync(path.join(root, `images/ships_${scene}_${version}.jpg`)), `${scene} ${version}`);
+    }
+  }
+});
+
+test('the ships section counts the models and credits the pilots', () => {
+  const ships = section('ships');
+  assert.match(ships, /14 new models/);
+  assert.match(ships, /tegnemaskin/);
+  assert.match(ships, /creativecommons\.org\/licenses\/by\/4\.0/);
+});
+
+test('the page covers profiles, screen placement and the performance page', () => {
+  const screens = section('screens');
+  assert.match(screens, /<th scope="row">Profiles<\/th>/);
+  assert.match(screens, /<th scope="row">Radar, shields and weapon<\/th>/);
+  assert.match(screens, /<th scope="row">Ship detail<\/th>/);
+  assert.match(screens, /performance/);
+});
+
+test('the new water is described as part of the remaster', () => {
+  assert.ok(!section('water').includes('waiting for a last check'));
+  assert.match(section('water'), /part of the remaster/);
 });

@@ -58,6 +58,12 @@ option { color: #111; background: #fff; }
   padding: 0 var(--gutter);
 }
 
+.ships { background: #cfd5da; color: #1b2229; padding: clamp(4rem, 9vw, 8rem) 0; }
+.ships .compare, .water > .compare { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.ships .controls, .ships .credit, .water > .compare .controls { padding-inline: var(--gutter); }
+.ships .viewer, .water > .compare .viewer { max-height: 88svh; width: 100%; }
+.credit { max-width: none; font-size: 1rem; }
+
 .water { background: var(--abyss); padding-top: clamp(5rem, 11vw, 10rem); }
 .viewer { --wipe: 50%; position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: #000; }
 .viewer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -80,7 +86,7 @@ option { color: #111; background: #fff; }
 .tag-left { right: calc(100% - var(--wipe) + 1.25rem); text-align: right; }
 .tag-right { left: calc(var(--wipe) + 1.25rem); }
 .pairs .viewer { aspect-ratio: 4 / 3; }
-.water .tag, .buildings .tag { font-size: 1rem; }
+.buildings .tag { font-size: 1rem; }
 .pairs .tag { bottom: 1rem; font-size: 1rem; }
 .pairs .tag-left { right: calc(100% - var(--wipe) + .8rem); }
 .pairs .tag-right { left: calc(var(--wipe) + .8rem); }

@@ -19,6 +19,7 @@
         <h1>Thor Squadron 64</h1>
         <nav aria-label="Page">
           <a href="#changes">Remaster</a>
+          <a href="#ships">Ships</a>
           <a href="#screens">Two screens</a>
           <a href="#water">Water</a>
           <a href="#buildings">Buildings</a>
@@ -114,7 +115,7 @@
             <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster ground">
           </div>
           <h3>Ground</h3>
-          <p>Fine bumps catch the light on the ground of every level. The shape you fly over is unchanged.</p>
+          <p>18 levels have a ground look of their own, with rock bands, sand ripples, snow sparkle or lava glow. Hills look rounder, but you still crash into the original shape.</p>
         </li>
         <li class="compare">
           <div class="viewer">
@@ -126,7 +127,7 @@
             <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between N64 and remaster shadows">
           </div>
           <h3>Shadows</h3>
-          <p>The sun casts real shadows from your craft, or from everything.</p>
+          <p>The sun casts real shadows from your craft, or from everything, as dark as each level’s own light makes them.</p>
         </li>
         <li class="compare">
           <div class="viewer">
@@ -144,24 +145,62 @@
     </div>
   </section>
 
+  <section id="ships" class="ships" aria-labelledby="ships-title">
+    <div class="intro">
+      <h2 id="ships-title">New ships, modelled on the films</h2>
+      <div>
+        <p>14 new models replace all nine craft you can fly, the TIE fighter and bomber, the AT-AT, the AT-ST and the probe droid. All but the V-wing, which no film shows, are copied from the film models. The X-wing had 456 triangles on the N64 and has 23,538 now.</p>
+        <p>Only the drawing changed. Size, moving parts and laser points are still the original’s, and the remaster setting turns the new models on.</p>
+      </div>
+    </div>
+    <div class="compare" data-prefix="ships_">
+      <div class="viewer">
+        <img class="right" data-version="new" data-label="New" src="images/ships_xwing_new.jpg" alt="X-wing, New" width="1600" height="900" loading="lazy">
+        <img class="left" data-version="original" data-label="Original" src="images/ships_xwing_original.jpg" alt="X-wing, Original" width="1600" height="900" loading="lazy">
+        <span class="tag tag-left">Original</span>
+        <span class="tag tag-right">New</span>
+        <div class="divider" aria-hidden="true"></div>
+        <input class="wipe" type="range" min="0" max="100" step="any" value="50" aria-label="Divider between original and new ships">
+      </div>
+      <div class="controls">
+        <div class="scenes" role="group" aria-label="Craft to compare">
+          <button type="button" data-scene="xwing" aria-pressed="true">X-wing</button>
+          <button type="button" data-scene="ywing" aria-pressed="false">Y-wing</button>
+          <button type="button" data-scene="awing" aria-pressed="false">A-wing</button>
+          <button type="button" data-scene="speeder" aria-pressed="false">Snowspeeder</button>
+          <button type="button" data-scene="falcon" aria-pressed="false">Millennium Falcon</button>
+          <button type="button" data-scene="tie" aria-pressed="false">TIE fighter</button>
+          <button type="button" data-scene="atst" aria-pressed="false">AT-ST</button>
+          <button type="button" data-scene="atat" aria-pressed="false">AT-AT</button>
+        </div>
+        <p>Both sides are the port with the remaster and HD textures on, so only the ships differ.</p>
+      </div>
+    </div>
+    <p class="credit">The pilots are changed from <a href="https://sketchfab.com/3d-models/star-wars-x-wing-rebel-flight-suit-rigged-efa36772d0984634ac6ed8a0e95f8d14">Star Wars X-wing Rebel Flight Suit (rigged)</a> by <a href="https://sketchfab.com/tegnemaskin">tegnemaskin</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </section>
+
   <section id="screens" class="screens" aria-labelledby="screens-title">
     <div class="screens-text">
     <div>
       <h2 id="screens-title">Two screens, one clear view</h2>
       <div>
         <p>On the handheld the radar, objectives, shields, lives and secondary weapon move to the bottom screen. The top one is left for flying.</p>
-        <p>One button swaps the bottom screen to a page that shows how close you are to each medal.</p>
+        <p>One button swaps the bottom screen between flight, performance and medals. The performance page shows frame rate, heat, power and memory. The medal page shows how close you are to each one.</p>
       </div>
     </div>
     <div class="options">
       <h3>Display options</h3>
+      <p>Settings open in a drawer over the paused game, and most changes show at once.</p>
       <table>
         <tbody>
+          <tr><th scope="row">Profiles</th><td>N64 and Remaster are built in, with room for six of your own</td></tr>
+          <tr><th scope="row">Radar, shields and weapon</th><td>Each on the bottom screen, the top screen or both</td></tr>
           <tr><th scope="row">Resolution</th><td>The N64’s 320 by 240, or every pixel your screen has</td></tr>
           <tr><th scope="row">Widescreen</th><td>16:9 or the whole display, without stretching</td></tr>
           <tr><th scope="row">60 frames a second</th><td>Smoother flight, with the world moving at the same speed</td></tr>
           <tr><th scope="row">Draw distance</th><td>See further without changing how the game plays</td></tr>
           <tr><th scope="row">Smoother edges</th><td>Two or four times anti-aliasing, and supersampling for thin detail</td></tr>
+          <tr><th scope="row">Ship detail</th><td>High, or Low with about a fifth to two fifths of the triangles</td></tr>
         </tbody>
       </table>
     </div>
@@ -232,11 +271,10 @@
       <h2 id="water-title">New water for four levels</h2>
       <div>
         <p>On the N64 the sea was a painted picture, swapped eight times a second. The new water has ripples that drift, far water that takes the colour of the sky, and glints where it catches the light.</p>
-        <p>Only the drawing changed. You still fly over, and crash into, the original waves.</p>
+        <p>It is part of the remaster setting. Only the drawing changed: you still fly over, and crash into, the original waves.</p>
       </div>
     </div>
 
-    <div class="beside">
     <div class="compare" data-prefix="water_">
       <div class="viewer">
         <img class="right" data-version="new" data-label="New water" src="images/water_calamari_new.jpg" alt="Calamari, New water" width="1600" height="900">
@@ -255,9 +293,6 @@
       </div>
     </div>
 
-    <p class="status">The new water is built and is waiting for a last check on the handheld. Until then the remaster setting uses a calmer version, and you switch this one on yourself.</p>
-    </div>
-
     <figure class="tide">
       <figcaption>
         <p><strong>Original waves</strong> Every point sits at a whole-number height, so the sea has five to nine levels and moves in steps.</p>
@@ -272,15 +307,15 @@
       <div class="intro">
         <h2 id="buildings-title">New buildings, now in the game</h2>
         <div>
-          <p>36 of the game’s 84 kinds of building have a new model, and the remaster setting turns them on.</p>
+          <p>57 of the game’s 84 kinds of building have a new model, and the remaster setting turns them on.</p>
           <p>Only the drawing changed. What you crash into, the damage and the wrecks are still the original’s.</p>
         </div>
       </div>
       <div class="beside">
         <div class="compare" data-prefix="buildings_">
           <div class="viewer">
-            <img class="right" data-version="new" data-label="New" src="images/buildings_corellia_new.jpg" alt="Corellia, New" width="1600" height="900" loading="lazy">
-            <img class="left" data-version="original" data-label="Original" src="images/buildings_corellia_original.jpg" alt="Corellia, Original" width="1600" height="900" loading="lazy">
+            <img class="right" data-version="new" data-label="New" src="images/buildings_thyferra_new.jpg" alt="Thyferra, New" width="1600" height="900" loading="lazy">
+            <img class="left" data-version="original" data-label="Original" src="images/buildings_thyferra_original.jpg" alt="Thyferra, Original" width="1600" height="900" loading="lazy">
             <span class="tag tag-left">Original</span>
             <span class="tag tag-right">New</span>
             <div class="divider" aria-hidden="true"></div>
@@ -288,7 +323,9 @@
           </div>
           <div class="controls">
             <div class="scenes" role="group" aria-label="Place to compare">
-              <button type="button" data-scene="corellia" aria-pressed="true">Corellia</button>
+              <button type="button" data-scene="thyferra" aria-pressed="true">Thyferra</button>
+              <button type="button" data-scene="calamari" aria-pressed="false">Calamari</button>
+              <button type="button" data-scene="corellia" aria-pressed="false">Corellia</button>
               <button type="button" data-scene="mos_eisley" aria-pressed="false">Mos Eisley</button>
               <button type="button" data-scene="taloraan" aria-pressed="false">Taloraan</button>
               <button type="button" data-scene="gerrard" aria-pressed="false">Gerrard V</button>
@@ -296,7 +333,7 @@
             <p>Both sides are the port with the remaster on, so only the buildings differ.</p>
           </div>
         </div>
-        <p class="status">Mos Eisley and Corellia have been flown on the handheld. Taloraan and Gerrard V have only been checked on a desktop so far.</p>
+        <p class="status">Thyferra, Calamari and Kile II are the latest to be rebuilt. Mos Eisley and Corellia have been flown on the handheld. The other five places have only been checked on a desktop so far.</p>
       </div>
       <ul class="lineup">
         <li><img src="images/design_cantina.jpg" alt="Cantina: three joined domed halls with a red striped awning" width="720" height="540" loading="lazy"><h3>Cantina</h3><p>44 triangles on the N64, 1,484 now</p></li>
@@ -309,28 +346,28 @@
 
     <div class="night">
       <div class="skyline">
-        <h3>48 kinds still to go</h3>
+        <h3>27 kinds still to go</h3>
         <p id="skyline-note">Each tower is a level and each floor is one kind of building. Lit floors have a new model in the game. Some buildings appear in several levels, so the floors add up to more than 84.</p>
         <ul aria-describedby="skyline-note">
         <li style="--floors: 12; --lit: 10"><span class="tower" aria-hidden="true"></span><span class="level">Ambush at Mos Eisley</span><span class="count">10 of 12</span></li>
         <li style="--floors: 2; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Rendezvous on Barkhesh</span><span class="count">0 of 2</span></li>
         <li style="--floors: 8; --lit: 8"><span class="tower" aria-hidden="true"></span><span class="level">Defection at Corellia</span><span class="count">8 of 8</span></li>
         <li style="--floors: 8; --lit: 8"><span class="tower" aria-hidden="true"></span><span class="level">Liberation of Gerrard V</span><span class="count">8 of 8</span></li>
-        <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Jade Moon</span><span class="count">0 of 4</span></li>
-        <li style="--floors: 9; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Imperial Construction Yards</span><span class="count">0 of 9</span></li>
-        <li style="--floors: 12; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Assault on Kile II</span><span class="count">0 of 12</span></li>
+        <li style="--floors: 4; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">The Jade Moon</span><span class="count">1 of 4</span></li>
+        <li style="--floors: 9; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Imperial Construction Yards</span><span class="count">1 of 9</span></li>
+        <li style="--floors: 12; --lit: 12"><span class="tower" aria-hidden="true"></span><span class="level">Assault on Kile II</span><span class="count">12 of 12</span></li>
         <li style="--floors: 3; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Rescue on Kessel</span><span class="count">0 of 3</span></li>
-        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Prisons of Kessel</span><span class="count">0 of 5</span></li>
+        <li style="--floors: 5; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Prisons of Kessel</span><span class="count">1 of 5</span></li>
         <li style="--floors: 10; --lit: 10"><span class="tower" aria-hidden="true"></span><span class="level">Battle Above Taloraan</span><span class="count">10 of 10</span></li>
         <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Escape from Fest</span><span class="count">0 of 4</span></li>
         <li style="--floors: 7; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Blockade on Chandrila</span><span class="count">0 of 7</span></li>
-        <li style="--floors: 7; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Raid on Sullust</span><span class="count">0 of 7</span></li>
-        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Moff Seerdon’s Revenge</span><span class="count">0 of 5</span></li>
-        <li style="--floors: 5; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Battle of Calamari</span><span class="count">0 of 5</span></li>
+        <li style="--floors: 7; --lit: 1"><span class="tower" aria-hidden="true"></span><span class="level">Raid on Sullust</span><span class="count">1 of 7</span></li>
+        <li style="--floors: 5; --lit: 5"><span class="tower" aria-hidden="true"></span><span class="level">Moff Seerdon’s Revenge</span><span class="count">5 of 5</span></li>
+        <li style="--floors: 5; --lit: 5"><span class="tower" aria-hidden="true"></span><span class="level">The Battle of Calamari</span><span class="count">5 of 5</span></li>
         <li style="--floors: 4; --lit: 3"><span class="tower" aria-hidden="true"></span><span class="level">Beggar’s Canyon</span><span class="count">3 of 4</span></li>
         <li style="--floors: 4; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">The Death Star Trench Run</span><span class="count">0 of 4</span></li>
         <li style="--floors: 2; --lit: 0"><span class="tower" aria-hidden="true"></span><span class="level">Battle of Hoth</span><span class="count">0 of 2</span></li>
-        <li style="--floors: 9; --lit: 6"><span class="tower" aria-hidden="true"></span><span class="level">AT-ST level</span><span class="count">6 of 9</span></li>
+        <li style="--floors: 9; --lit: 7"><span class="tower" aria-hidden="true"></span><span class="level">AT-ST level</span><span class="count">7 of 9</span></li>
         </ul>
       </div>
     </div>
